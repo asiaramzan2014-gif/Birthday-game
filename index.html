@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie! 💖</title>
+    <style>
+        /* --- THEME & BACKGROUND --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #e8dbfc, #fcdbf0, #dbfcf5, #fceade);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- MUSIC TOGGLE --- */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- STAGES / CARDS --- */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: fadeIn 0.5s ease-out;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hidden { display: none !important; }
+
+        h1, h2 { color: #7d5a94; margin-bottom: 20px; font-size: 24px; }
+        p { color: #5a5560; font-size: 16px; margin-bottom: 25px; line-height: 1.5; }
+
+        /* --- BUTTONS --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #b39ddb;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 15px rgba(179, 157, 219, 0.4);
+        }
+
+        .btn:hover { transform: translateY(-3px); background: #9575cd; }
+        .btn-no { background: #ffab91; box-shadow: 0 4px 15px rgba(255, 171, 145, 0.4); }
+        .btn-no:hover { background: #ff8a65; }
+
+        /* --- QUIZ STUFF --- */
+        .quiz-feedback { margin-top: 15px; font-weight: bold; min-height: 24px; }
+        .correct { color: #4db6ac; }
+
+        /* --- GIFT BOX ANIMATION --- */
+        .gift-container { font-size: 80px; cursor: pointer; animation: vibrate 0.5s infinite; margin: 20px 0; }
+        @keyframes vibrate {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* --- BALLOONS --- */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            z-index: 10;
+            animation: floatUp 6s linear infinite;
+        }
+        .balloon:after {
+            content: ""; position: absolute; bottom: -8px; left: 22px;
+            border-left: 4px solid transparent; border-right: 4px solid transparent;
+            border-bottom: 8px solid inherit;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(10deg); opacity: 0; }
+        }
+
+        /* --- CUSTOM POPUP OVERLAY --- */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); display: flex; justify-content: center;
+            align-items: center; z-index: 2000; animation: fadeIn 0.3s;
+        }
+        .popup-content {
+            background: white; padding: 25px; border-radius: 15px;
+            text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-size: 22px; color: #d32f2f; font-family: 'Georgia', serif;
+        }
+
+        /* --- FINAL CARD SCROLLABLE --- */
+        .letter-box {
+            max-height: 150px; overflow-y: auto; background: rgba(255,255,255,0.5);
+            padding: 15px; border-radius: 10px; margin-bottom: 15px; text-align: left;
+        }
+        .badge { display: inline-block; background: #ffe082; padding: 5px 15px; border-radius: 15px; font-size: 12px; margin-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <button id="music-control" onclick="toggleMusic()">🎵</button>
+
+    <div id="stage1" class="card">
+        <h2>Hey Bestie! ✨</h2>
+        <p>Welcome to your special birthday corner. Are you ready for your surprise? 👀</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextStage(2)">YES! 🎉</button>
+            <button class="btn btn-no" onclick="wrongAnswer()">NO 🙄</button>
+        </div>
+    </div>
+
+    <div id="stage2" class="card hidden">
+        <h2>Bestie Quiz! 🧠✨</h2>
+        <div id="q1">
+            <p>Question 1: How did we meet?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="answerQuiz(1, true)">Online 🌐</button>
+                <button class="btn btn-no" onclick="answerQuiz(1, false)">In Person 🏫</button>
+            </div>
+        </div>
+        <div id="q2" class="hidden">
+            <p>Question 2: What do we talk about the most?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="answerQuiz(2, true)">Dramas & Gossip 🎬</button>
+                <button class="btn btn-no" onclick="answerQuiz(2, false)">Homework 📚</button>
+            </div>
+        </div>
+        <p id="quiz-msg" class="quiz-feedback"></p>
+        <button id="quiz-next-btn" class="btn hidden" style="margin-top: 15px;" onclick="nextStage(3)">Unlock Your Real Gift 🎁</button>
+    </div>
+
+    <div id="stage3" class="card hidden">
+        <h2>Your Gift is Here! 🎁</h2>
+        <p>Tap the box to open your surprise!</p>
+        <div class="gift-container" onclick="openGift()">🎁</div>
+    </div>
+
+    <div id="stage4" class="card hidden">
+        <h2>HAPPY BIRTHDAY TO MY FAVORITE HUMAN! 🎉🎂</h2>
+        <div class="letter-box">
+            <p><strong>Dear Bestie,</strong></p>
+            <p>Even though we are online friends, you mean the absolute world to me! Thank you for always listening to my long rants, sharing drama recommendations, and being the sweetest person ever. I'm so lucky to have met you! Have the best day ever! 💖</p>
+        </div>
+        <p style="font-size: 14px; font-style: italic; color: #7d5a94;">"Distance doesn't matter when the friendship is this real."</p>
+        <div class="badge">Thank you for being the best online friend ever! 💖</div>
+    </div>
+
+    <div id="custom-overlay" class="overlay hidden" onclick="closeOverlay()">
+        <div class="popup-content" id="overlay-text"></div>
+    </div>
+
+    <script>
+        // Music Functionality
+        const music = document.getElementById('bg-music');
+        function toggleMusic() {
+            if (music.paused) { music.play(); document.getElementById('music-control').innerText = '🔊'; }
+            else { music.pause(); document.getElementById('music-control').innerText = '🔇'; }
+        }
+
+        // Custom Pop-up Alert
+        function showAlert(text) {
+            document.getElementById('overlay-text').innerHTML = text;
+            document.getElementById('custom-overlay').classList.remove('hidden');
+        }
+        function closeOverlay() { document.getElementById('custom-overlay').classList.add('hidden'); }
+
+        // Stage Transitions
+        function nextStage(stageNum) {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById('stage' + stageNum).classList.remove('hidden');
+            if(stageNum === 4) { startBalloons(); }
+        }
+
+        function wrongAnswer() { showAlert("Nope, not an option! Click YES 😜"); }
+
+        // Quiz Logic
+        function answerQuiz(qNum, isCorrect) {
+            const msg = document.getElementById('quiz-msg');
+            if(qNum === 1) {
+                if(isCorrect) {
+                    msg.innerHTML = "<span class='correct'>Correct! The internet's best gift 🌐✨</span>";
+                    setTimeout(() => { document.getElementById('q1').classList.add('hidden'); document.getElementById('q2').classList.remove('hidden'); msg.innerText = ""; }, 1500);
+                } else { showAlert("Wrong answer! Try again 😂"); }
+            } else if(qNum === 2) {
+                if(isCorrect) {
+                    msg.innerHTML = "<span class='correct'>Haha, you know it! 🎬🍿</span>";
+                    document.getElementById('quiz-next-btn').classList.remove('hidden');
+                } else { showAlert("Are you sure? Think about the dramas! 😂"); }
+            }
+        }
+
+        // Open Gift Box
+        function openGift() {
+            showAlert("🎉 BOOM! Confetti Explosion!!! 🎉");
+            setTimeout(() => { closeOverlay(); nextStage(4); }, 1500);
+        }
+
+        // Balloon Pop Effect
+        function startBalloons() {
+            const colors = ['#ffcdd2', '#f8bbd0', '#e1bee7', '#d1c4e9', '#c5cae9', '#b2dfdb'];
+            for (let i = 0; i < 15; i++) {
+                let balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 90 + '%';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDelay = Math.random() * 4 + 's';
+                
+                balloon.addEventListener('click', function() {
+                    showAlert("YOU ARE SO SPECIAL ✨💖");
+                    balloon.remove();
+                });
+                document.body.appendChild(balloon);
+            }
+        }
+
+        // Floating Hearts Background Interactive Effect
+        document.body.addEventListener('click', function(e) {
+            if(e.target.tagName === 'BUTTON' || e.target.classList.contains('balloon')) return;
+            let heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'absolute';
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'floatUp 1s ease-out forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+    </script>
+</body>
+</html>
